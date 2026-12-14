@@ -85,6 +85,10 @@ disponible.
   arranque de un agente: modo normal (Agent tool) para esa tarea, sin frenar el enjambre.
 - **Un Claude real por tarea** (pedido del usuario: lanzar sesiones con `hc`):
   `hc run --bg --name swarm-<id> --cwd <repo> --no-notify --no-parent -- claude --model <modelo> "<leé y seguí prompts/<id>.md>"`.
+- **Paneles visibles** (pedido del usuario: ver todos los agentes a la vez): cada
+  terminal `swarm-*` recibe un panel con `herdr-app do terminal.keep`; orquestador a la
+  izquierda, agentes apilados a la derecha, paneles parejos, foco siempre devuelto al
+  orquestador.
 - **Prompt por archivo**: el prompt completo (de `agent-prompt.md`) se escribe en
   `.swarm/prompts/<id>.md`; al agente se le manda solo "Leé y seguí
   `<ruta absoluta>`". Evita pegar textos largos multilínea por la terminal.

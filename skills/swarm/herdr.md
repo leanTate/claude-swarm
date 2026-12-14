@@ -28,7 +28,25 @@ las dos, no uses este modo.
    Sin flags de permisos: el agente usa la configuración normal del usuario y pide
    aprobación en su terminal. `--no-notify` evita que `hc` escriba avisos en tu propia
    entrada (se confundirían con mensajes del usuario).
-3. **Esperar** en background (Bash con `run_in_background`), uno por agente:
+3. **Mostrarlo en un panel** para que el usuario vea todos los agentes a la vez: el
+   orquestador queda a la izquierda y los agentes apilados en una columna a la derecha.
+   Solo si la ventana responde (`herdr-app status`); si no, seguí sin paneles.
+   - `terminal.keep` abre el panel al lado del **panel con foco** y le pasa el foco,
+     así que primero enfocá el panel correcto:
+     - Primer agente: `herdr-app do pane.focus --terminal "$HC_TERMINAL_ID"` y después
+       `herdr-app do terminal.keep --terminal <address> --place right`.
+     - Siguientes: enfocá el panel de agente abierto que **menos veces partiste** (el
+       más viejo si empatan; así los paneles quedan parejos):
+       `herdr-app do pane.focus --terminal <address de ese agente>` y después
+       `herdr-app do terminal.keep --terminal <address nuevo> --place down`.
+   - `<address>` sale del JSON de `hc run` (ej. `t2z`).
+   - El panel se crea de forma asíncrona (`"pending": true`) y el primer pedido justo
+     después de `hc run` a veces no llega. Revisá con `herdr-app ls` que la terminal
+     tenga `pane` (unos 3 s); si no, repetí el `pane.focus` + `terminal.keep` una vez.
+     Si sigue sin panel, el agente igual trabaja: seguí y anotalo en el log.
+   - **Siempre** devolvé el foco al final: `herdr-app do pane.focus --terminal "$HC_TERMINAL_ID"`,
+     para que lo que escriba el usuario no vaya a un agente.
+4. **Esperar** en background (Bash con `run_in_background`), uno por agente:
    `hc wait swarm-<id> --json --timeout 900`
    Cuando ese comando termina, es tu "notificación". Mirá el estado con
    `hc get swarm-<id> --json` (`status.state`, `turn`, `state`).
@@ -40,7 +58,7 @@ Si `hc run` falla, lanzá esa tarea con el Agent tool y anotalo en el log.
 - **`status.state` = `done`** (con `turn` ≥ 1): terminó su turno. Leé sus notas y su
   respuesta final con `hc read swarm-<id>` (las últimas ~60 líneas alcanzan) y seguí el
   paso 4 de `SKILL.md`. Si la tarea queda `hecha`, cerrá la terminal:
-  `hc kill swarm-<id>` y después `hc rm swarm-<id>`.
+  `hc kill swarm-<id>` y después `hc rm swarm-<id>` (su panel se cierra solo).
 - **`idle` con `turn` = 0**: todavía está arrancando. Volvé a esperar.
 - **`blocked`**: pide un permiso o hace una pregunta. **No respondas vos.** Avisale al
   usuario: "swarm-<id> espera tu aprobación en su terminal". Volvé a esperar.
