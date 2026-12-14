@@ -73,8 +73,8 @@ paga de más.
 - Prompt de cada uno: `agent-prompt.md` con los placeholders reemplazados. `{{TAREA}}`
   incluye la parte del contrato que la tarea expone o usa y el comando de tests.
 - Marcá esas tareas `en curso` en `board.md` y anotá en el log.
-- **herdr**: si esta sesión corre dentro de herdr, seguí `herdr.md` para lanzar cada
-  tarea en su propio panel visible en vez de usar el Agent tool. Si no está
+- **herdr**: si esta sesión corre dentro de herdr core (`hc`), seguí `herdr.md` para
+  lanzar cada tarea en su propia terminal visible en vez de usar el Agent tool. Si no está
   disponible, Agent tool como arriba.
 
 ### 4. Al terminar cada agente

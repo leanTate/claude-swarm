@@ -38,8 +38,8 @@ In any repo, ask Claude something like: "use swarm to implement X, Y and Z".
 - `skills/swarm/SKILL.md`: orchestrator instructions.
 - `skills/swarm/board-template.md`: format of the `.swarm/board.md` board.
 - `skills/swarm/agent-prompt.md`: prompt for each subagent and the format of its notes.
-- `skills/swarm/herdr.md`: herdr mode (each subagent in its own pane, when Claude runs
-  inside [herdr](https://herdr.dev)).
+- `skills/swarm/herdr.md`: herdr mode (each subagent runs in its own terminal through
+  `hc`, when Claude runs inside [herdr](https://herdr.dev) core).
 - `docs/superpowers/`: design and plan.
 
 The skill's own instructions are written in Spanish.

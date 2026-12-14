@@ -80,25 +80,24 @@ saber qué hace cada uno: nadie repite trabajo ni pisa archivos de otro.
 Objetivo: ver a cada subagente trabajando en su propia terminal de herdr, solo si está
 disponible.
 
-- **Disponible** = la sesión del orquestador corre dentro de herdr (`HERDR_ENV=1`) y
-  `herdr status` responde. Si no, o si falla el arranque de un agente: modo normal
-  (Agent tool) para esa tarea, sin frenar el enjambre.
-- **Un Claude real por tarea**: el orquestador abre un panel hermano (`herdr pane split
-  --current --no-focus --cwd <repo>`; el primero a la derecha, los siguientes partiendo
-  hacia abajo la columna de agentes) y arranca
-  `herdr agent start swarm-<id> --kind claude --pane <pane> -- --model <modelo>`.
+- **Disponible** = la sesión del orquestador corre dentro de herdr core
+  (`HC_TERMINAL_ID` definido) y `hc server status` responde. Si no, o si falla el
+  arranque de un agente: modo normal (Agent tool) para esa tarea, sin frenar el enjambre.
+- **Un Claude real por tarea** (pedido del usuario: lanzar sesiones con `hc`):
+  `hc run --bg --name swarm-<id> --cwd <repo> --no-notify --no-parent -- claude --model <modelo> "<leé y seguí prompts/<id>.md>"`.
 - **Prompt por archivo**: el prompt completo (de `agent-prompt.md`) se escribe en
   `.swarm/prompts/<id>.md`; al agente se le manda solo "Leé y seguí
   `<ruta absoluta>`". Evita pegar textos largos multilínea por la terminal.
-- **Espera**: un `herdr agent wait swarm-<id>` en background por agente; su salida
-  reemplaza la notificación del Agent tool.
-  - `done`/`idle` → leer notas + `herdr agent read`, seguir el flujo normal (paso 4).
-  - `blocked` (el agente pide permiso o pregunta) → el orquestador NO responde: le
-    avisa al usuario qué panel lo necesita y vuelve a esperar.
+- **Espera**: un `hc wait swarm-<id>` en background por agente; su salida reemplaza la
+  notificación del Agent tool.
+  - `done` con turno ≥ 1 → leer notas + `hc read`, seguir el flujo normal (paso 4).
+  - `idle` con turno 0 → todavía arranca; volver a esperar.
+  - `blocked`, o timeout con un diálogo en pantalla → el orquestador NO responde: le
+    avisa al usuario qué terminal lo necesita y vuelve a esperar.
 - **Permisos**: los agentes de los paneles usan la configuración de permisos normal
   del usuario; las aprobaciones se dan en el panel. *(elegido por el usuario)*
-- **Cierre de paneles**: cuando una tarea se procesa como `hecha`, el orquestador
-  cierra su panel (solo paneles que creó él). Las notas quedan en `.swarm/`.
+- **Cierre de terminales**: cuando una tarea se procesa como `hecha`, el orquestador
+  la cierra con `hc kill` + `hc rm` (solo terminales `swarm-*` que creó él). Las notas quedan en `.swarm/`.
   *(decisión mía)*
 - Se documenta en `skills/swarm/herdr.md`; `SKILL.md` lo referencia en el paso 3.
 
