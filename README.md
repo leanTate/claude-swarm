@@ -1,42 +1,45 @@
-# swarm-skill
+# claude-swarm
 
-Skill de Claude Code para programar con un enjambre de subagentes en paralelo sobre el
-mismo repo: cada uno con el modelo acorde a su tarea (`haiku`/`sonnet`/`opus`) y todos
-coordinados por un tablero compartido en `.swarm/` del repo donde se usa.
+A Claude Code skill for coding with a swarm of subagents working in parallel on the
+same repo. Each subagent gets the model that fits its task (`haiku`/`sonnet`/`opus`),
+and they all coordinate through a shared board in `.swarm/` of the repo where it runs,
+so no work gets done twice and no file is edited by two agents.
 
-## Instalación
+## Installation
 
-Desde Claude Code:
+From Claude Code:
 
 ```
 /plugin install swarm --marketplace leanTate/claude-swarm
 ```
 
-O desde una copia local del repo:
+Or from a local copy of the repo:
 
 ```
-/plugin marketplace add C:\ruta\a\swarm-skill
+/plugin marketplace add C:\path\to\claude-swarm
 /plugin install swarm@swarm-skill
 ```
 
-A mano, sin plugin: copiá o enlazá `skills/swarm` a tu carpeta de skills de usuario:
+Manually, without the plugin: copy or symlink `skills/swarm` into your user skills folder:
 
 ```powershell
-# copia
+# copy
 Copy-Item -Recurse skills\swarm $HOME\.claude\skills\swarm
-# o enlace (requiere modo desarrollador o admin)
+# or symlink (requires developer mode or admin)
 New-Item -ItemType SymbolicLink -Path $HOME\.claude\skills\swarm -Target (Resolve-Path skills\swarm)
 ```
 
-## Uso
+## Usage
 
-En cualquier repo, pedile a Claude algo como: "usá swarm para implementar X, Y y Z".
+In any repo, ask Claude something like: "use swarm to implement X, Y and Z".
 
-## Archivos
+## Files
 
-- `skills/swarm/SKILL.md`: instrucciones del orquestador.
-- `skills/swarm/board-template.md`: formato del tablero `.swarm/board.md`.
-- `skills/swarm/agent-prompt.md`: prompt de cada subagente y formato de sus notas.
-- `skills/swarm/herdr.md`: modo herdr (cada subagente en su propio panel, si Claude
-  corre dentro de [herdr](https://herdr.dev)).
-- `docs/superpowers/`: diseño y plan.
+- `skills/swarm/SKILL.md`: orchestrator instructions.
+- `skills/swarm/board-template.md`: format of the `.swarm/board.md` board.
+- `skills/swarm/agent-prompt.md`: prompt for each subagent and the format of its notes.
+- `skills/swarm/herdr.md`: herdr mode (each subagent in its own pane, when Claude runs
+  inside [herdr](https://herdr.dev)).
+- `docs/superpowers/`: design and plan.
+
+The skill's own instructions are written in Spanish.
