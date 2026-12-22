@@ -1,9 +1,10 @@
 ---
-name: swarm
+name: leafcut
 description: Use when a coding task in one repo splits into 3 or more independent parts that several subagents can implement in parallel - coordinates them with a shared board in .swarm/ so no work is duplicated and no file is edited by two agents, and picks a model per task (haiku/sonnet/opus).
+argument-hint: <qué implementar>
 ---
 
-# Swarm: enjambre de subagentes con tablero compartido
+# Leafcutter: enjambre de subagentes con tablero compartido
 
 Sos el **orquestador**. Coordinás; no programás. Partís la tarea, reservás archivos,
 elegís modelo, lanzás subagentes en paralelo y mantenés el tablero. Todos los agentes

@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "swarm-skill",
+  "name": "leafcutter",
   "description": "Enjambre de subagentes que programan en paralelo en el mismo repo, con tablero compartido y modelo por tarea.",
   "owner": {
     "name": "leandro"
   },
   "plugins": [
     {
-      "name": "swarm",
+      "name": "leafcutter",
       "description": "Coordina varios subagentes en paralelo sobre un repo: tablero compartido en .swarm/, archivos reservados sin solapamiento, modelo por tarea (haiku/sonnet/opus) y paneles de herdr si está disponible.",
       "source": "./",
       "category": "productivity"
