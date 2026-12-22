@@ -74,3 +74,7 @@ Files in `assets/brand/`:
 | Ant | `#E8590C` | accent, the line of ants |
 | Forest | `#0E2A22` | text on light backgrounds |
 | Paper | `#F4F1EA` | text on dark backgrounds |
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for the copyright notice.
